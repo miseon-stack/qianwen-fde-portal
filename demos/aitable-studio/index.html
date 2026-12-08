@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钉钉 AI 表格 · 企业业务系统实战交互沙盘</title>
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <div id="standalone-back-bar" class="standalone-back-bar" hidden>
+    <a href="../../index.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      返回中企云软千问办公FDE门户
+    </a>
+    <span class="standalone-meta">钉钉 AI 表格 · 脱敏演示沙盘 · 仅在浏览器本地运行</span>
+  </div>
+
+  <header class="studio-topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="btn-toggle-sidebar" title="收起/展开系统目录" aria-label="收起或展开系统目录">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      </button>
+      <div class="scene-heading">
+        <div class="scene-title-row">
+          <h1 id="scene-title">需求优先级看板</h1>
+          <span class="badge-sample">脱敏演示样本</span>
+          <span class="badge-spec" id="scene-spec-badge">1 表 · 9 字段 · 2 视图</span>
+        </div>
+        <p class="guide-tip" id="scene-guide-tip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span id="guide-tip-text">试一试：在表格第 1 行把优先级从 P2 改为 P0，再切到「看板视图」与「统计仪表盘」查看实时联动。</span>
+        </p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-accent" id="btn-quick-demo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>一键演示核心联动</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="btn-reset-scene">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>重置数据</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="btn-toggle-spec">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span>方案与定制</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-theme-toggle" title="切换浅色/深色主题" aria-label="切换主题">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <!-- 左侧 8 套精选系统目录 -->
+    <aside class="studio-sidebar" id="studio-sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-kicker">8 套在线可交互业务系统</span>
+      </div>
+      <nav class="scene-list" id="scene-list" aria-label="业务系统列表"></nav>
+    </aside>
+
+    <!-- 中间核心工作区 -->
+    <main class="studio-main">
+      <div class="workspace-bar">
+        <div class="table-tabs" id="table-tabs" role="tablist"></div>
+        <div class="view-tabs" id="view-tabs" role="tablist">
+          <button type="button" class="view-tab active" data-view="grid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            数据表
+          </button>
+          <button type="button" class="view-tab" data-view="kanban">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+            看板视图
+          </button>
+          <button type="button" class="view-tab" data-view="form">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            录入表单
+          </button>
+          <button type="button" class="view-tab" data-view="dashboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            统计仪表盘
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row" id="toolbar-row">
+        <div class="toolbar-filters">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="grid-search" placeholder="搜索当前表记录…" />
+          </div>
+          <select id="grid-filter-select" class="filter-select" aria-label="按分组筛选">
+            <option value="">全部分组</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-run-all-ai" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/></svg>
+            <span>批量运行 AI 字段</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-goto-form">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>新增记录</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="view-stage" id="view-stage"></div>
+    </main>
+
+    <!-- 右侧售前一页 & 客户定制配方抽屉 -->
+    <aside class="spec-drawer" id="spec-drawer">
+      <div class="spec-drawer-head">
+        <h2>售前一页 &amp; 客户定制配方</h2>
+        <button type="button" class="icon-btn" id="btn-close-spec" aria-label="关闭方案抽屉">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="spec-drawer-body" id="spec-drawer-body"></div>
+      <div class="spec-drawer-foot">
+        <a href="../../index.html#sop" id="btn-book-consult" class="btn btn-primary btn-block">查看 FDE 五步标准交付 SOP</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="studio-toast" id="studio-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="scenarios.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

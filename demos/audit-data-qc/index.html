@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据质控工作台（演示版）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="standalone-back-bar" hidden style="background:#0f172a;color:#f8fafc;padding:8px 20px;font-size:13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;">
+  <a href="../../index.html" style="color:#38bdf8;text-decoration:none;font-weight:600;">← 返回中企云软千问办公FDE门户</a>
+  <span style="color:#94a3b8;">自建虚构样例 · 已脱敏 · 纯前端本地解析</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-seal">审</span>
+      <div>
+        <h1>数据质控工作台</h1>
+        <p class="brand-sub">上传客户表格 → 自动搬运 → 三次核对 → 下载</p>
+      </div>
+    </div>
+    <div class="demo-badge" title="本工作台全部数据均为自建虚构样例，已脱敏，非真实客户数据">
+      <span class="demo-badge-dot"></span>
+      演示数据 · 自建样例 · 已脱敏
+    </div>
+  </div>
+</header>
+
+<!-- ⑧ 全流程可视化：流程流转条 -->
+<nav class="pipeline" id="pipeline" aria-label="流程流转">
+  <div class="pipe-node" data-stage="upload">
+    <span class="pipe-num">①</span><span class="pipe-name">上传</span>
+    <span class="pipe-count" id="cnt-upload">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="template" id="pipe-template">
+    <span class="pipe-num">②</span><span class="pipe-name">TB模板</span>
+    <span class="pipe-count" id="cnt-template">内置</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="validate">
+    <span class="pipe-num">③</span><span class="pipe-name">匹配校验</span>
+    <span class="pipe-count" id="cnt-validated">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="filter">
+    <span class="pipe-num">④</span><span class="pipe-name">筛选</span>
+    <span class="pipe-count" id="cnt-filtered">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="backfill">
+    <span class="pipe-num">⑤</span><span class="pipe-name">取数回填</span>
+    <span class="pipe-count" id="cnt-backfilled">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="recheck">
+    <span class="pipe-num">⑥</span><span class="pipe-name">二次核对</span>
+    <span class="pipe-count" id="cnt-rechecked">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="confirm">
+    <span class="pipe-num">⑦</span><span class="pipe-name">人工确认</span>
+    <span class="pipe-count" id="cnt-confirmed">0</span>
+  </div>
+  <div class="pipe-arrow">→</div>
+  <div class="pipe-node" data-stage="download">
+    <span class="pipe-num">⑧</span><span class="pipe-name">下载</span>
+    <span class="pipe-count" id="cnt-downloaded">0</span>
+  </div>
+</nav>
+
+<main class="layout">
+
+  <!-- ⑧ 文件流转矩阵 -->
+  <section class="panel readonly" id="panel-flow">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>文件流转总览</h2>
+        <button type="button" class="fold-btn" data-toggle="flow" aria-expanded="false" aria-controls="detail-flow">展开</button>
+      </div>
+      <p class="panel-summary" id="sum-flow">尚无文件。请先在「① A 表上传」中添加文件。</p>
+    </div>
+    <div class="panel-detail" id="detail-flow" hidden>
+      <p class="panel-note">每一份文件在工作台中的走向：绿色＝通过并进入下一环节，红色＝被拦截或未通过，灰色＝尚未到达。</p>
+      <div id="flow-matrix"><p class="empty-hint">尚无文件。请先在「① A 表上传」中添加文件。</p></div>
+    </div>
+  </section>
+
+  <!-- ② 内部模板（B 表）上传/管理 -->
+  <section class="panel" id="panel-template">
+    <h2>② 上传 TB 内部模板（B 表）</h2>
+    <p class="panel-note">不传时使用内置演示模板。上传后全流程自动用新模板，文件仅在本地解析。</p>
+    <div class="tpl-source" id="tpl-source"></div>
+    <div class="tpl-actions">
+      <label class="btn primary small tpl-btn"><input type="file" id="tpl-b-input" accept=".xlsx,.xls" hidden>上传 TB 模板</label>
+    </div>
+    <div id="tpl-result"></div>
+  </section>
+
+  <!-- ① 上传 -->
+  <section class="panel" id="panel-upload">
+    <h2>① 上传客户表格（A 表）</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+      <button type="button" class="btn primary small" id="btn-load-10">一键载入 10 份内置脱敏报表（含正常表与冲突拦截表）</button>
+      <button type="button" class="btn small" id="btn-load-3">载入 3 份快速体验样本</button>
+    </div>
+    <p id="demo-loader-status" class="panel-note" style="margin-bottom:10px;"></p>
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="点击或拖拽添加文件">
+      <input type="file" id="file-input" multiple accept=".xlsx,.xls,.csv" hidden>
+      <p class="drop-main">点击上传客户表格</p>
+    </div>
+    <div id="upload-list"></div>
+  </section>
+
+  <!-- ③ 校验 -->
+  <section class="panel readonly" id="panel-validate">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>③ 字段匹配校验</h2>
+        <button type="button" class="fold-btn" data-toggle="validate" aria-expanded="false" aria-controls="detail-validate">展开</button>
+      </div>
+      <p class="panel-summary" id="sum-validate">等待上传文件。</p>
+    </div>
+    <div class="panel-detail" id="detail-validate" hidden>
+      <p class="panel-note">上传后自动执行：与 B 表（TB 模板）逐字段匹配，逐行检查键字段与金额字段。失败文件标红并定位到「行 / 列 / 字段」。</p>
+      <div id="validate-list"><p class="empty-hint">等待上传文件。</p></div>
+    </div>
+  </section>
+
+  <!-- ④ 筛选 -->
+  <section class="panel readonly" id="panel-filter">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>④ 区分筛选</h2>
+        <button type="button" class="fold-btn" data-toggle="filter" aria-expanded="false" aria-controls="detail-filter">展开</button>
+      </div>
+      <p class="panel-summary" id="sum-filter">尚无文件。</p>
+    </div>
+    <div class="panel-detail" id="detail-filter" hidden>
+      <p class="panel-note">仅「字段全部匹配」的文件进入正式流程；匹配失败的文件在此拦截，不参与回填。</p>
+      <div class="filter-cols">
+        <div class="filter-box pass" id="filter-pass"><h3>进入正式流程</h3><div id="filter-pass-list"><p class="empty-hint">—</p></div></div>
+        <div class="filter-box blocked" id="filter-blocked"><h3>已拦截</h3><div id="filter-blocked-list"><p class="empty-hint">—</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 回填 -->
+  <section class="panel readonly" id="panel-backfill">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>⑤ 取数回填</h2>
+        <button class="btn primary small" id="btn-backfill" disabled>执行取数回填</button>
+        <button type="button" class="fold-btn" data-toggle="backfill" aria-expanded="false" aria-controls="detail-backfill">展开</button>
+      </div>
+      <p class="panel-summary" id="sum-backfill">尚未回填。</p>
+    </div>
+    <div class="panel-detail" id="detail-backfill" hidden>
+      <p class="panel-note">按「字段映射表」四类规则搬运：直接/别名回填到 B 表对应 Sheet 与项目行；人工项（如「减：坏账准备」）无 A 表来源，留空待第⑥步补录；子项（「其中：」类）跳过；「利润（未审）」Sheet 第一阶段不搬运。</p>
+      <div id="backfill-list"></div>
+    </div>
+  </section>
+
+  <!-- ⑥ 二次核对 -->
+  <section class="panel readonly" id="panel-recheck">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>⑥ 二次核对（自动）</h2>
+        <button class="btn primary small" id="btn-recheck" disabled>执行二次核对</button>
+        <button type="button" class="fold-btn" data-toggle="recheck" aria-expanded="false" aria-controls="detail-recheck">展开</button>
+      </div>
+      <p class="panel-summary" id="sum-recheck">尚未核对。</p>
+    </div>
+    <div class="panel-detail" id="detail-recheck" hidden>
+      <p class="panel-note">把将要下载的 B 表文件重新读回，逐单元格与 A 表源数据比对（含各金额列合计），任何不一致都会列出。</p>
+      <div id="recheck-list"></div>
+    </div>
+  </section>
+
+  <!-- ⑦ 人工核对 -->
+  <section class="panel" id="panel-confirm">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>⑦ 第三次人工核对</h2>
+        <button type="button" class="fold-btn" data-toggle="confirm" aria-expanded="false" aria-controls="detail-confirm">展开</button>
+      </div>
+      <p class="panel-summary confirm-state" id="confirm-state"></p>
+    </div>
+    <div class="panel-detail" id="detail-confirm" hidden>
+      <p class="panel-note">请逐份检查下方回填结果与人工项（无 A 表来源，可补录或确认为空，补录值会写入下载文件并重新核对）。人工确认是建议性步骤：发现问题请标记，未确认不阻断下载。</p>
+      <div id="confirm-list"><p class="empty-hint">等待二次核对完成。</p></div>
+    </div>
+  </section>
+
+  <!-- ⑧ 下载 -->
+  <section class="panel readonly" id="panel-download">
+    <div class="panel-head">
+      <div class="panel-title-row">
+        <h2>⑧ 下载 B 表</h2>
+        <button class="btn primary small" id="btn-download-all" disabled>下载合并 B 表（多工作表）</button>
+        <button type="button" class="fold-btn" data-toggle="download" aria-expanded="false" aria-controls="detail-download">展开</button>
+      </div>
+      <p class="panel-summary" id="gate-hint"></p>
+      <p class="download-log" id="download-log"></p>
+    </div>
+    <div class="panel-detail" id="detail-download" hidden>
+      <p class="panel-note">下载内容为回填完成、三次核对全部通过的 B 表文件（.xlsx）。文件首个工作表为「说明」，标注演示数据标识与来源清单。</p>
+      <div class="download-actions">
+        <div id="download-single"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>数据质控自动化 Web Demo · 演示版 · B 表模板/映射：运行时可上传替换（② 内部模板），内置配置：<code>config/mapping.js</code></p>
+  <p>纯前端实现（SheetJS 本地解析），零外链、离线可用、数据不出本机。</p>
+</footer>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="config/mapping.js?v=runtime-tpl-v1"></script>
+<script src="core.js?v=runtime-tpl-v1"></script>
+<script src="app.js?v=runtime-tpl-v1"></script>
+<script src="demo-loader.js"></script>
+</body>
+</html>

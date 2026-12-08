@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中企云软千问办公FDE · 企业 AI 解决方案与交付门户</title>
+  <meta name="description" content="中企云软千问办公FDE团队：围绕千问办公、私有化大模型与钉钉协同底座，提供企业 AI 化转型方法论、行业样板验证与端到端标准交付。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- 顶部吸附导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>中企云软千问办公FDE</strong>
+          <small>企业 AI 解决方案与一线交付门户</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#projects">落地项目与场景</a>
+        <a href="#demos">交互样板中心</a>
+        <a href="#industries">行业与提效</a>
+        <a href="#catalog">AI 表格系统库</a>
+        <a href="#methodology">AI 转型方法论</a>
+        <a href="#sop">FDE 交付 SOP</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" title="切换浅色商务 / 深色极客模式" aria-label="切换主题">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="theme-label" id="theme-label">浅色模式</span>
+        </button>
+        <a href="#demos" class="btn btn-primary btn-sm">体验在线样板</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero 首屏：部门能力总览 + 四级质量门禁沙盘 -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">ENTERPRISE AI TRANSFORMATION &amp; FDE DELIVERY</div>
+          <h1>深入业务现场，把企业 AI 变成可验收的生产力。</h1>
+          <p class="hero-lead">
+            中企云软千问办公FDE团队围绕 <strong>千问办公 / 私有化大模型 × 钉钉协同底座 × 确定性业务规则质控</strong>，面向大客户提供企业 AI 化转型方法论赋能、行业高可靠样板验证、标准化 AI 表格系统快速复用与端到端定制交付。
+          </p>
+
+          <div class="cap-pills">
+            <span class="cap-pill">企业 AI 转型顶层设计与 SOP</span>
+            <span class="cap-pill">私有化沙箱与行业 PoC 验证</span>
+            <span class="cap-pill">钉钉 AI 表格与数字员工定制交付</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#demos" class="btn btn-primary">进入 11 套在线交互样板</a>
+            <a href="#sop" class="btn btn-outline">查看 FDE 交付 SOP</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item"><strong>53 个</strong><span>落地与储备业务场景</span></div>
+            <div class="metric-item"><strong>51 套</strong><span>钉钉 AI 表格（489 表 / 6,278 字段）</span></div>
+            <div class="metric-item"><strong>11 套</strong><span>免登录在线交互样板系统</span></div>
+            <div class="metric-item"><strong>1,020 个</strong><span>标准化业务视图与驾驶舱</span></div>
+          </div>
+        </div>
+
+        <!-- 右侧：FDE 交付四级质量门禁沙盘 -->
+        <div class="hero-sandbox-card" aria-label="FDE 交付四级质量门禁架构沙盘">
+          <div class="sandbox-card-head">
+            <span class="sandbox-badge">FDE 四级质量门禁沙盘</span>
+            <span class="sandbox-hint">点击节点查看交付标准</span>
+          </div>
+
+          <div class="pipeline-nodes" id="hero-pipeline-nodes">
+            <button type="button" class="p-node active" data-node="0">
+              <span class="p-step">01</span>
+              <span class="p-title">业务源收敛治理</span>
+              <span class="p-sub">报表 / 标书 / 现场记录</span>
+            </button>
+            <div class="p-connector" aria-hidden="true"></div>
+            <button type="button" class="p-node" data-node="1">
+              <span class="p-step">02</span>
+              <span class="p-title">企业沙箱隔离推理</span>
+              <span class="p-sub">私有化 / 租户隔离</span>
+            </button>
+            <div class="p-connector" aria-hidden="true"></div>
+            <button type="button" class="p-node" data-node="2">
+              <span class="p-step">03</span>
+              <span class="p-title">确定性规则二次校验</span>
+              <span class="p-sub">字段冲突 / 红线拦截</span>
+            </button>
+            <div class="p-connector" aria-hidden="true"></div>
+            <button type="button" class="p-node" data-node="3">
+              <span class="p-step">04</span>
+              <span class="p-title">人工软门禁与业务落表</span>
+              <span class="p-sub">可追溯 / 审计留痕</span>
+            </button>
+          </div>
+
+          <div class="sandbox-detail" id="hero-sandbox-detail">
+            <div class="detail-head">
+              <strong id="hs-title">01 业务源收敛治理 · 先收敛格式再谈自动化</strong>
+              <span class="detail-tag" id="hs-tag">源头治理</span>
+            </div>
+            <p id="hs-desc">不盲目承诺“任意非标文件全自动识别”。在一期先锁定高频、固定结构的核心输入源（如标准财务报表、历史标书、巡检表单），确保输入口径一致。</p>
+            <div class="detail-meta">
+              <span><strong>准出标准：</strong><em id="hs-gate">缺少关键四要素直接拦截提示，不带病进入下游。</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块一：部门重点攻坚项目与落地场景 -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">KEY PROJECTS &amp; SCENARIOS</div>
+          <h2>重点攻坚项目与核心落地场景</h2>
+          <p>聚焦高价值、高合规要求与高频协同场景，用可运行的工程样板与标准化底座支撑大客户落地。</p>
+        </div>
+
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">专业服务 / 财税审计</span>
+              <span class="badge badge-amber">100% 准确率红线</span>
+            </div>
+            <h3>财务报表搬运与数据质控工程</h3>
+            <p class="card-desc">
+              针对大型事务所与财务中心多源报表人工核对耗时长且要求零差错的刚需，采用「三场景分层收敛策略」，交付四要素前置拦截、行列级冲突标红与三级人工复核工作台。
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/audit-data-qc/index.html" data-demo-title="审计底稿数据质控工作台">体验质控工作台</button>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">高合规政企 / 央国企</span>
+              <span class="badge badge-muted">千问办公 × 钉钉</span>
+            </div>
+            <h3>大模型「数据不出沙箱」与招投标工程</h3>
+            <p class="card-desc">
+              针对政企客户核心数据安全顾虑与百页标书合规审查难题，落地私有化本地部署与专属租户隔离双口径安全架构，打通历史标书解析、废标红线提取至初稿生成的六步闭环。
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/sandbox-security/index.html" data-demo-title="企业大模型数据不出沙箱动态演示">体验沙箱安全</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-demo="demos/smart-bidding/index.html" data-demo-title="数据安全与智能招投标系统演示">招投标演示</button>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">全行业协同重构</span>
+              <span class="badge badge-muted">42 套实测底座</span>
+            </div>
+            <h3>钉钉 AI 表格矩阵与三类数字员工工程</h3>
+            <p class="card-desc">
+              针对企业销售、研发、生产、供应链表格割裂与手工催报痛点，在钉钉实测跑通 42 套带跨表联动、公式排期与 AI 字段的业务系统，并配套售前、售后与内部服务三类数字员工方案。
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/aitable-studio/index.html" data-demo-title="钉钉 AI 表格 · 8 合 1 实战交互沙盘">打开 8 合 1 沙盘</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块二：在线可交互样板中心 -->
+    <section class="section section-alt" id="demos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">INTERACTIVE LIVE DEMOS</div>
+          <h2>部门沉淀的在线可交互样板中心</h2>
+          <p>无需登录、无需准备测试文件。所有样板均已做行业化脱敏处理，支持内部汇报演示与外部客户直接动手试玩。</p>
+        </div>
+
+        <!-- 集群 A：钉钉 AI 表格 8 合 1 实战沙盘 -->
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div>
+              <div class="card-badges">
+                <span class="badge badge-blue">8 合 1 活沙盘</span>
+                <span class="badge badge-muted">钉钉 AI 表格实战</span>
+                <span class="badge badge-amber">脱敏演示样本</span>
+              </div>
+              <h3>钉钉 AI 表格 · 企业业务系统实战交互沙盘</h3>
+              <p class="card-desc">
+                精选 8 套已在钉钉实测跑通的标杆业务系统，1:1 还原「数据表 / 看板 / 录入表单 / 统计仪表盘」四视图联动、公式自动重排与 AI 字段实时生成。
+              </p>
+            </div>
+            <div class="flagship-cta">
+              <button type="button" class="btn btn-primary" data-open-demo="demos/aitable-studio/index.html" data-demo-title="钉钉 AI 表格 · 8 合 1 实战交互沙盘">
+                页内打开工作台
+              </button>
+              <a href="demos/aitable-studio/index.html" target="_blank" rel="noopener" class="btn btn-ghost">独立全屏</a>
+            </div>
+          </div>
+
+          <div class="scene-chips" id="studio-quick-chips">
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=priority-kanban" data-demo-title="需求优先级看板 · 在线沙盘">需求优先级看板</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=req-bug" data-demo-title="需求及 Bug 管理 · 在线沙盘">需求及 Bug 管理</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=apparel-warroom" data-demo-title="品牌女装作战指挥室 · 在线沙盘">品牌女装作战指挥室（公式重排）</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=overseas-kol" data-demo-title="海外达人关系管理 · 在线沙盘">海外达人关系管理（AI 定级）</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=omni-marketing" data-demo-title="全域营销作战中心 · 在线沙盘">全域营销作战中心</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=tech-issue" data-demo-title="产品技术问题管理 · 在线沙盘">产品技术问题管理</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=patrol-ai" data-demo-title="生产巡检问题闭环 · 在线沙盘">生产巡检问题闭环（AI 诊断）</button>
+            <button type="button" class="scene-chip" data-open-demo="demos/aitable-studio/index.html?scene=sales-crm" data-demo-title="CRM 销售管理与 AI 助手 · 在线沙盘">CRM 销售管理（跨表联动）</button>
+          </div>
+
+          <details class="decision-drawer">
+            <summary>查看 FDE 双轨交付思路：标准模板极速复用 vs 客户业务定制开发</summary>
+            <div class="drawer-body">
+              <p><strong>1. 标准复用（30 分钟 – 半天）：</strong>针对需求排期、问题闭环、物品领用等通用诉求，直接复用已验证的表结构、视图与仪表盘，仅调整枚举选项与人员映射即可上线。</p>
+              <p><strong>2. 定制扩展（按业务场景深度对接）：</strong>在标准底座上按需叠加 OA 审批单同步、ERP/财务导出表校验、以及千问数字员工群内自动催办，兼顾上线速度与企业个性化流程。</p>
+            </div>
+          </details>
+        </article>
+
+        <!-- 集群 B：3 列深度 AI 工程与安全样板卡 -->
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">纯前端引擎</span>
+              <span class="badge badge-amber">100% 质控红线</span>
+            </div>
+            <h3>审计底稿数据质控工作台</h3>
+            <p class="card-desc">
+              面向会计师事务所高容错场景，内置 10 份脱敏资产负债表样本，一键体验字段冲突标红、试算平衡表自动搬运与三级人工核对门禁。
+            </p>
+            <details class="decision-drawer">
+              <summary>查看 FDE 架构分层策略</summary>
+              <div class="drawer-body">
+                <p>将审计底稿拆分为三层：① 报表搬运（规则清晰，确定性引擎先行）；② 内控提取（固定输入输出专家套件）；③ 实质性映射（多技能协同评估）。一期收敛固定格式客户，守住 100% 准确率红线。</p>
+              </div>
+            </details>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/audit-data-qc/index.html" data-demo-title="审计底稿数据质控工作台（内置 10 份样本一键载入）">页内交互体验</button>
+              <a href="demos/audit-data-qc/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">独立全屏</a>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">动态数据流</span>
+              <span class="badge badge-muted">双口径安全架构</span>
+            </div>
+            <h3>企业大模型「数据不出沙箱」</h3>
+            <p class="card-desc">
+              面向政企与央国企合规顾虑，动态演示私有化部署与专属租户隔离双口径下的数据脱敏、沙箱推理、权限闸门与全链路审计留痕。
+            </p>
+            <details class="decision-drawer">
+              <summary>查看安全边界与训练顾虑回应</summary>
+              <div class="drawer-body">
+                <p>通过“传输加密 + 租户/私有化物理隔离 + 推理数据不回流公网训练 + 操作审计留痕”四层机制，用可视化数据流打消客户信息安全顾虑。</p>
+              </div>
+            </details>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/sandbox-security/index.html" data-demo-title="企业大模型数据不出沙箱动态演示">页内交互体验</button>
+              <a href="demos/sandbox-security/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">独立全屏</a>
+            </div>
+          </article>
+
+          <article class="demo-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">六步人机协同</span>
+              <span class="badge badge-muted">千问办公 × 钉钉</span>
+            </div>
+            <h3>智能招投标规则提取与合规审查</h3>
+            <p class="card-desc">
+              围绕大客户招投标高频痛点，交互演示从历史标书解析、废标红线提取、资质核对到投标初稿生成的六步闭环流程。
+            </p>
+            <details class="decision-drawer">
+              <summary>查看六步链路与人工复核卡点</summary>
+              <div class="drawer-body">
+                <p>AI 负责快速拆解招标文件评分点与废标项、匹配历史标书素材并生成初稿；关键商务报价与资质盖章环节保留人工复核门禁，兼顾提效与零废标风险。</p>
+              </div>
+            </details>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/smart-bidding/index.html" data-demo-title="数据安全与智能招投标系统演示">页内交互体验</button>
+              <a href="demos/smart-bidding/index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">独立全屏</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块三：深耕行业地图与业务提效成效 -->
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">INDUSTRIES &amp; EFFICIENCY GAINS</div>
+          <h2>深耕行业版图与确定性提效成效</h2>
+          <p>按行业沉淀可复用的业务系统与工程样板，用可验证的交付周期缩短与作业环节精简来量化效率提升。</p>
+        </div>
+
+        <!-- 4 大核心行业落地专场 -->
+        <div class="industry-grid">
+          <article class="industry-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">17 个场景 · 14 套实测系统</span>
+            </div>
+            <h3>生产制造与供应链行业</h3>
+            <p>覆盖车间生产巡检 AI 识图闭环、数字化智能工厂看板、供应商管理 SRM-lite、进销存全流程、设备点检保养、制造订单流转与 AI 订单成本核算。</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-filter-domain="生产与制造">筛选制造系统</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/aitable-studio/index.html?scene=patrol-ai" data-demo-title="生产巡检问题闭环 · 在线沙盘">试玩生产巡检沙盘</button>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">17 个场景 · 9 套实测系统</span>
+            </div>
+            <h3>零售电商与跨境出海行业</h3>
+            <p>覆盖品牌大促作战指挥室（公式自动重排期）、全域营销作战中心、海外达人关系 CRM（AI 自动定级 + 跨表 ROI）、跨境店铺绩效核算与多语种 AI 脚本生成。</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-filter-domain="营销与电商运营">筛选电商系统</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/aitable-studio/index.html?scene=apparel-warroom" data-demo-title="品牌女装作战指挥室 · 在线沙盘">试玩大促排期沙盘</button>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div class="card-badges">
+              <span class="badge badge-amber">高合规 / 零容错标杆</span>
+            </div>
+            <h3>专业服务与高合规政企</h3>
+            <p>覆盖年报审计试算平衡表 100% 质控回填、私有化与专属租户沙箱安全隔离验证、招投标项目台账管理及六步投标文件废标红线审查。</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/audit-data-qc/index.html" data-demo-title="审计底稿数据质控工作台">试玩审计质控</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-demo="demos/smart-bidding/index.html" data-demo-title="数据安全与智能招投标系统演示">试玩招投标审查</button>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div class="card-badges">
+              <span class="badge badge-blue">19 个通用与研发标杆场景</span>
+            </div>
+            <h3>软件研发与企业通用经营底座</h3>
+            <p>覆盖研发需求池与缺陷工单双线闭环、产品技术问题对客统一口径管理、销售 CRM 与 AI 拜访助手、AI 日报周报自动汇总、统一任务督办与高管业务驾驶舱。</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline btn-sm" data-filter-domain="项目管理与研发协作">筛选研发系统</button>
+              <button type="button" class="btn btn-primary btn-sm" data-open-demo="demos/aitable-studio/index.html?scene=sales-crm" data-demo-title="CRM 销售管理与 AI 助手 · 在线沙盘">试玩 CRM 沙盘</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3 张提效概览卡 -->
+        <div class="eff-summary-grid">
+          <div class="eff-card">
+            <span class="eff-label">轻量业务系统上线周期</span>
+            <strong class="eff-val">2–4 周 → 30 分钟–半天</strong>
+            <p>依托 42 套实测底座免从零搭表，省去 70%+ 基础建表与视图调试工时。</p>
+          </div>
+          <div class="eff-card">
+            <span class="eff-label">高要求数据质控准出</span>
+            <strong class="eff-val">人工逐格核对 → 秒级批量拦截</strong>
+            <p>10 份多源报表一键完成四要素校验与冲突标红，人工仅复核异常项，守住 100% 准出红线。</p>
+          </div>
+          <div class="eff-card">
+            <span class="eff-label">跨部门协同与管理汇总</span>
+            <strong class="eff-val">群内爬楼合表 → 实时自动出数</strong>
+            <p>一线表单录入即触发 AI 分级/摘要与跨表汇总，周报、巡检、大促排期手工二次合表归零。</p>
+          </div>
+        </div>
+
+        <!-- 典型行业高频场景提效对照表 -->
+        <div class="eff-table-wrap">
+          <table class="eff-table">
+            <thead>
+              <tr>
+                <th>行业与场景</th>
+                <th>传统人工作业痛点 (Before)</th>
+                <th>FDE 落地机制</th>
+                <th>可验证提效成果 (After)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>财税审计 · 报表搬运质控</strong></td>
+                <td>多份客户报表格式微差，人工逐格肉眼核对搬运，易漏项且返工率高</td>
+                <td>四要素前置拦截 + 确定性映射引擎 + 三级人工软门禁</td>
+                <td>10 份报表秒级完成冲突定位，人工仅核对标红项，<strong>准出准确率 100%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>零售电商 · 大促排期重排</strong></td>
+                <td>大促一旦改期，几十条筹备/蓄水/爆发子任务需人工逐行改截止日</td>
+                <td>战役主表与任务表公式联动，固定偏移天数自动推算</td>
+                <td>修改 1 个主爆发日，<strong>全表上下游任务 1 秒自动重排</strong>，漏改归零</td>
+              </tr>
+              <tr>
+                <td><strong>生产制造 · 车间巡检闭环</strong></td>
+                <td>现场拍照发微信群，问题描述口语化、扣分口径不一、整改易漏闭环</td>
+                <td>表单上报 + 区域责任自动映射 + AI 异常诊断 + 分状态看板</td>
+                <td>录入即出规范风险结论与整改建议，<strong>待整改/待验收全流程闭环可追踪</strong></td>
+              </tr>
+              <tr>
+                <td><strong>政企与销售 · 标书与拜访纪要</strong></td>
+                <td>百页招标文件人工逐页找废标红线；销售拜访后手写纪要耗时</td>
+                <td>沙箱安全隔离 + 六步标书合规检查 + AI 拜访纪要提炼</td>
+                <td>废标红线自动提取比对，<strong>数据不出沙箱</strong>，拜访核心诉求秒级结构化入表</td>
+              </tr>
+              <tr>
+                <td><strong>跨行业 · 日报周报与经营驾驶舱</strong></td>
+                <td>团队长周末花数小时爬楼汇总各项目进展，管理层难看清全局</td>
+                <td>标准 AI 表格底座 + AI 自动归类提炼 + 高管实时驾驶舱</td>
+                <td>一线提交即同步更新驾驶舱指标，<strong>手工二次合表工时归零</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块四：7 大业务域 · 42 套实测 AI 表格系统选型全景库 -->
+    <section class="section section-alt" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">42 VERIFIED AI TABLE SYSTEMS</div>
+          <h2>7 大业务域 · 42 套钉钉实测 AI 表格系统选型库</h2>
+          <p>覆盖销售、研发、供应链、生产制造、经营决策、人事行政与电商运营。标有「在线交互沙盘」的 8 套可直接试玩，其余 34 套可查看多表架构蓝图与定制方案。</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="catalog-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="catalog-search-input" placeholder="搜索场景名称、行业、角色或痛点关键词…" />
+          </div>
+          <div class="catalog-tabs" id="catalog-domain-tabs" role="tablist"></div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 板块五：企业 AI 化转型方法论 -->
+    <section class="section" id="methodology">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">AI TRANSFORMATION METHODOLOGY</div>
+          <h2>企业 AI 化转型顶层方法论</h2>
+          <p>从战略对齐到组织长效治理，构建“业务先收敛、底座先统一、AI 稳进场”的六层转型框架与一线落地法则。</p>
+        </div>
+
+        <div class="layer-grid">
+          <div class="layer-card">
+            <span class="layer-num">L1 战略与价值对齐</span>
+            <h3>拒绝为 AI 而 AI</h3>
+            <p>锁定可量化的高频业务卡点，用“老板速读六段式”对齐管理层 ROI 预期与验收边界。</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-num">L2 业务场景三级分层</span>
+            <h3>按确定性选技术路径</h3>
+            <p>区分确定性规则场景、专家模板场景与多智能体探索场景，不拿大模型硬碰确定性计算。</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-num">L3 协同与数据底座</span>
+            <h3>统一主数据与单据流</h3>
+            <p>以钉钉 AI 表格与企业知识库为载体，先跑通结构化台账与跨表引用口径。</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-num">L4 模型与沙箱安全</span>
+            <h3>数据不出边界</h3>
+            <p>提供千问办公专属租户隔离与私有化本地部署双口径，确保敏感业务数据不回流公网。</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-num">L5 智能体与质控门禁</span>
+            <h3>人机协同防翻车</h3>
+            <p>将 AI 分类/摘要嵌入业务流，叠加规则二次校验与人工复核软门禁守住准确率红线。</p>
+          </div>
+          <div class="layer-card">
+            <span class="layer-num">L6 组织赋能与治理</span>
+            <h3>从试点到规模复制</h3>
+            <p>开展一线骨干工作坊陪跑，沉淀内部标准场景卡与权限分级规范，持续复制推广。</p>
+          </div>
+        </div>
+
+        <div class="methods-list">
+          <details class="method-item" open>
+            <summary>
+              <span class="method-num">法则 01</span>
+              <span class="method-title">高容错与零容错场景的三层选型拆解法</span>
+            </summary>
+            <div class="method-body">
+              <p>针对财务、审计、法务等低容错场景，将需求拆为三层：① <strong>确定性规则层</strong>（格式校验、字段映射、公式计算，追求 100% 稳定）；② <strong>专家应用包层</strong>（固定输入 + 内置模板 + 结构化输出）；③ <strong>多智能体协同层</strong>（复杂跨表勾稽与异常归因）。</p>
+            </div>
+          </details>
+
+          <details class="method-item">
+            <summary>
+              <span class="method-num">法则 02</span>
+              <span class="method-title">“老板速读六段式”场景立项评估卡</span>
+            </summary>
+            <div class="method-body">
+              <p>每套方案在立项前必须回答清楚 6 件事：<strong>谁的需求、量化痛点是什么、用什么载体实现、核心功能链路、解决了什么问题、可验证的量化价值与边界</strong>。用一页纸对齐业务方与管理层预期。</p>
+            </div>
+          </details>
+
+          <details class="method-item">
+            <summary>
+              <span class="method-num">法则 03</span>
+              <span class="method-title">“标准底座先行 + 定制集成跟进”敏捷演进路径</span>
+            </summary>
+            <div class="method-body">
+              <p>先用标准 AI 表格模板在 30 分钟～半天内跑通最小闭环并让业务方用起来；确认数据口径稳定后，再按需定制对接 OA 审批、ERP 接口或千问数字员工群内自动催办，避免一上来重投入定制。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块六：FDE 五步标准交付 SOP -->
+    <section class="section section-alt" id="sop">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">STANDARD DELIVERY SOP</div>
+          <h2>中企云软千问办公FDE · 五步标准交付 SOP</h2>
+          <p>标准化、可复制、每一步均有明确准出交付物的企业 AI 落地作业流程。</p>
+        </div>
+
+        <div class="sop-grid">
+          <article class="sop-card">
+            <span class="sop-step">SOP 01</span>
+            <h3>现场诊断与场景锁定</h3>
+            <p>深入业务一线梳理单据流与人工卡点，按六段式标准筛选高价值优先试点。</p>
+            <div class="sop-deliverables">
+              <span>《业务痛点诊断清单》</span>
+              <span>《AI 场景优先级路线图》</span>
+            </div>
+          </article>
+
+          <article class="sop-card">
+            <span class="sop-step">SOP 02</span>
+            <h3>数据治理与安全定界</h3>
+            <p>明确私有化或专属租户沙箱部署口径，清洗历史知识文档并构建评测基准集。</p>
+            <div class="sop-deliverables">
+              <span>《数据安全隔离方案》</span>
+              <span>《场景验收评测基准集》</span>
+            </div>
+          </article>
+
+          <article class="sop-card">
+            <span class="sop-step">SOP 03</span>
+            <h3>敏捷沙盘与 PoC 验证</h3>
+            <p>调用 42 套 AI 表格底座或快速搭建工作台原型，用脱敏/真实业务样本实跑闭环。</p>
+            <div class="sop-deliverables">
+              <span>《可交互业务沙盘系统》</span>
+              <span>《PoC 样本实测核验报告》</span>
+            </div>
+          </article>
+
+          <article class="sop-card">
+            <span class="sop-step">SOP 04</span>
+            <h3>质量门禁与系统联调</h3>
+            <p>植入字段二次校验、人工复核软门禁，按需定制打通 OA 审批、ERP 单据或数字员工催办。</p>
+            <div class="sop-deliverables">
+              <span>《生产级 AI 业务应用》</span>
+              <span>《质控规则与自动化配置表》</span>
+            </div>
+          </article>
+
+          <article class="sop-card">
+            <span class="sop-step">SOP 05</span>
+            <h3>驻场赋能与规模推广</h3>
+            <p>开展业务骨干实操工作坊，移交运维配置手册并跟踪上线首月运行指标，横向复制至更多部门。</p>
+            <div class="sop-deliverables">
+              <span>《角色实操 SOP 手册》</span>
+              <span>《项目上线验收单》</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 中企云软千问办公FDE · 企业 AI 解决方案与交付门户</span>
+      <span>脱敏演示样本 · 纯静态零外链架构</span>
+    </div>
+  </footer>
+
+  <!-- 页内沉浸式 Demo 试玩弹窗 -->
+  <div class="modal-backdrop" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-shell modal-shell-xl">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="demo-modal-title">在线交互样板</h3>
+          <span class="badge badge-amber">脱敏演示样本</span>
+        </div>
+        <div class="modal-head-actions">
+          <a href="#" target="_blank" rel="noopener" id="demo-modal-ext" class="btn btn-sm btn-ghost">新标签页全屏</a>
+          <button type="button" class="btn btn-sm btn-primary" id="demo-modal-close">关闭</button>
+        </div>
+      </div>
+      <div class="modal-iframe-wrap">
+        <iframe id="demo-modal-iframe" title="在线交互样板" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 34 套标准系统《架构蓝图与定制说明书》弹窗 -->
+  <div class="modal-backdrop" id="blueprint-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bp-title">
+    <div class="modal-shell modal-shell-md">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="bp-title">系统架构蓝图与定制说明书</h3>
+          <span class="badge badge-blue" id="bp-code">SCN-01</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" id="bp-close">关闭</button>
+      </div>
+      <div class="bp-body" id="bp-body"></div>
+      <div class="bp-foot">
+        <button type="button" class="btn btn-outline" id="bp-goto-studio">去 8 合 1 沙盘体验同类系统</button>
+        <a href="#sop" class="btn btn-primary" id="bp-goto-sop">查看 FDE 定制交付流程</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/catalog-data.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
