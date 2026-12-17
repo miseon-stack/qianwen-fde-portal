@@ -1,301 +1,235 @@
+/* ============================================================
+   中企云软千问办公 FDE · 门户交互脚本
+   主题切换 / 内核切换 / .qwapp 展台 / 灯箱 / 兼容 CSP 的 srcdoc 沙盘
+   ============================================================ */
 (function () {
   "use strict";
 
-  var CATALOG = window.AITABLE_CATALOG || [];
-  var state = {
-    theme: localStorage.getItem("fde_portal_theme") || "dark",
-    domain: "全部",
-    query: ""
-  };
-
   function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
 
-  function showToast(msg) {
-    var t = $("site-toast");
-    if (!t) return;
-    t.textContent = msg;
-    t.hidden = false;
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () { t.hidden = true; }, 2400);
+  /* ---------- 1. 深浅色主题切换 ---------- */
+  var THEME_KEY = "qw-fde-portal-theme";
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
-
-  // 1. 双主题切换
-  function applyTheme(theme) {
-    state.theme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", state.theme);
-    localStorage.setItem("fde_portal_theme", state.theme);
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
     var lbl = $("theme-label");
-    if (lbl) lbl.textContent = state.theme === "dark" ? "浅色模式" : "深色模式";
-    var iframe = $("demo-modal-iframe");
-    if (iframe && iframe.contentWindow) {
-      try { iframe.contentWindow.postMessage({ type: "set-theme", theme: state.theme }, "*"); } catch (e) {}
-    }
+    if (lbl) lbl.textContent = t === "dark" ? "深色模式" : "浅色模式";
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
   }
-  applyTheme(state.theme);
-
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    applyTheme(saved === "light" ? "light" : "dark");
+  })();
   $("theme-toggle").addEventListener("click", function () {
-    applyTheme(state.theme === "dark" ? "light" : "dark");
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
   });
 
-  // 2. Hero 三级门禁沙盘交互
-  var PIPELINE_DATA = [
+  /* ---------- 2. 移动端导航 ---------- */
+  var navLinks = $("nav-links");
+  $("menu-btn").addEventListener("click", function () { navLinks.classList.toggle("open"); });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") navLinks.classList.remove("open");
+  });
+
+  /* ---------- 3. Hero 三层工程内核切换 ---------- */
+  var KERNELS = [
     {
-      title: "01 非标业务源输入 · 先收敛格式再谈自动化",
-      tag: "源头治理",
-      desc: "不盲目承诺“任意非标文件全自动识别”。在一期先锁定高频、固定结构的核心输入源（如标准财务报表、历史标书、巡检表单），确保输入口径一致。",
-      gate: "缺少关键四要素直接拦截提示，不带病进入下游。"
+      title: "确定性规则归本地引擎：100% 可复现、零算术幻觉",
+      desc: "所有财务基数换算、法定披露万元阈值、固定银行表头映射与 pdf/docx/xlsx 解析全部在本地确定性代码引擎执行，绝不交由大模型“猜测”。"
     },
     {
-      title: "02 企业沙箱隔离推理 · 数据不出边界",
-      tag: "安全底座",
-      desc: "支持私有化本地部署与专属租户隔离双口径，业务数据在企业沙箱内完成脱敏解析与大模型推理，不回流公网训练。",
-      gate: "全链路操作留痕，敏感字段权限按角色隔离。"
+      title: "非标语义与泛化归千问内置模型：数据不出本机",
+      desc: "在千问办公原生 .qwapp 内直接调用内置模型完成制度适用范围判定、缺列银行流水语义对齐与潦草笔迹候选推理，全程不接外部公网 API。"
     },
     {
-      title: "03 确定性规则二次校验 · 守住 100% 红线",
-      tag: "规则引擎",
-      desc: "不拿大模型硬碰确定性计算。通过字段映射表、行列级冲突检测与公式校验，对大模型输出或搬运结果做二次核对。",
-      gate: "发现金额或科目冲突立即红字标出并阻断自动落表。"
+      title: "高风险终判与签字权归专家：强制复核改判留痕",
+      desc: "AI 置信度严格定性为“仅作审计线索”，绝不越权写入最终判定列；所有标红疑难项强制路由至注册会计师复核改判并完整留痕。"
+    }
+  ];
+  document.querySelectorAll(".kernel-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var idx = parseInt(btn.getAttribute("data-kernel") || "0", 10);
+      document.querySelectorAll(".kernel-tab").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      $("k-title").textContent = KERNELS[idx].title;
+      $("k-desc").textContent = KERNELS[idx].desc;
+    });
+  });
+
+  /* ---------- 4. 实机工作台 4 视图切换 ---------- */
+  var SHOTS = [
+    { src: "assets/qwapp/shot-01.png", label: "总览 · 五板块法规风险与动态阈值测算（演示脱敏样本）" },
+    { src: "assets/qwapp/shot-02.png", label: "千问内置模型 · AI 综合比对与适用范围判定（演示脱敏样本）" },
+    { src: "assets/qwapp/shot-03.png", label: "17 大治理业务模块与临时公告触发标准速查（演示脱敏样本）" },
+    { src: "assets/qwapp/shot-04.png", label: "一键导出标准 A4 格式 Word / Excel 审计工作底稿（演示脱敏样本）" }
+  ];
+  var shotIndex = 0;
+  document.querySelectorAll(".qw-nav-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      shotIndex = parseInt(btn.getAttribute("data-shot") || "0", 10);
+      document.querySelectorAll(".qw-nav-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      $("shot-main-img").src = SHOTS[shotIndex].src;
+      $("shot-main-img").alt = SHOTS[shotIndex].label;
+    });
+  });
+  $("shot-main-btn").addEventListener("click", function () { openLightbox("shots", shotIndex); });
+
+  /* ---------- 5. 全屏高清灯箱（带空值守卫与状态清理） ---------- */
+  var SITE_PHOTOS = [
+    { src: "assets/xiamen/site-01.jpg", label: "双方项目负责人现场达成深度落地共识" },
+    { src: "assets/xiamen/site-02.jpg", label: "厦门站两日驻场圆满收官 · 全员合影" },
+    { src: "assets/xiamen/site-03.jpg", label: "系统大屏实操演练与 AI 复核结果核对" },
+    { src: "assets/xiamen/site-04.jpg", label: "围桌需求共创与审计业务口径对齐" },
+    { src: "assets/xiamen/site-05.jpg", label: "FDE 一对一驻场手把手带教辅导" },
+    { src: "assets/xiamen/site-06.jpg", label: "疑难审计样本协同排查与边界攻关" }
+  ];
+  var ARCH = [
+    { src: "assets/arch/arch-dual-scene.png", label: "合同签字与多银行异构流水双场景工程架构图" },
+    { src: "assets/arch/arch-boundary.png", label: "审计级人机协同三层边界模型图" }
+  ];
+  var GROUPS = { shots: SHOTS, site: SITE_PHOTOS, arch: ARCH };
+  var lb = $("lightbox"), lbImg = $("lb-img"), lbCap = $("lb-caption"), lbCount = $("lb-counter");
+  var lbGroup = null, lbIndex = 0;
+
+  function lbRender() {
+    if (!lbGroup || !GROUPS[lbGroup]) return;
+    var items = GROUPS[lbGroup];
+    var it = items[lbIndex];
+    lbImg.src = it.src;
+    lbImg.alt = it.label || "";
+    lbCap.textContent = it.label || "";
+    lbCount.textContent = (lbIndex + 1) + " / " + items.length;
+    var single = items.length < 2;
+    $("lb-prev").style.display = single ? "none" : "";
+    $("lb-next").style.display = single ? "none" : "";
+  }
+  function openLightbox(group, index) {
+    if (!GROUPS[group] || !GROUPS[group].length) return;
+    lbGroup = group;
+    lbIndex = index || 0;
+    lbRender();
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("lb-close").focus();
+  }
+  function closeLightbox() {
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    lbGroup = null;
+    document.body.style.overflow = "";
+  }
+  function lbStep(d) {
+    if (!lbGroup || !GROUPS[lbGroup] || !GROUPS[lbGroup].length) return;
+    var n = GROUPS[lbGroup].length;
+    lbIndex = (lbIndex + d + n) % n;
+    lbRender();
+  }
+  $("lb-close").addEventListener("click", closeLightbox);
+  $("lb-prev").addEventListener("click", function () { lbStep(-1); });
+  $("lb-next").addEventListener("click", function () { lbStep(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+
+  document.querySelectorAll("[data-lightbox]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      openLightbox(el.getAttribute("data-lightbox"), parseInt(el.getAttribute("data-index") || "0", 10));
+    });
+  });
+
+  /* ---------- 6. 纯千问办公在线实机沙盘（支持 srcdoc 绕过 CSP） ---------- */
+  var SANDBOXES = [
+    {
+      id: "audit-data-qc",
+      tag: "LOCAL WORKBENCH · ZERO-ERROR",
+      title: "审计底稿数据质控工作台",
+      desc: "支持一键载入 10 份内置脱敏 .xlsx 资产负债表，现场实测四要素前置拦截（通过 8 份 · 拦截 2 份）、科目智能映射与三级人工软门禁复核导出标准试算平衡表。",
+      url: "demos/audit-data-qc/index.html"
     },
     {
-      title: "04 人工软门禁与业务落表 · 可追溯交付",
-      tag: "准出验收",
-      desc: "关键结果保留人工复核确认门禁，确认无误后自动回填至钉钉 AI 表格或导出标准底稿，实现人机协同闭环。",
-      gate: "未勾选人工复核确认项前，禁止导出最终正式成果。"
+      id: "sandbox-security",
+      tag: "PRIVATE SANDBOX · DATA BOUNDARY",
+      title: "千问办公 · 企业数据安全沙箱演示",
+      desc: "动态推演敏感业务数据在企业受控沙箱内的物理隔离、字段级脱敏、千问内置模型推理与全链路审计溯源过程。",
+      url: "demos/sandbox-security/index.html"
+    },
+    {
+      id: "smart-bidding",
+      tag: "SKILL WORKFLOW · COMPLIANCE",
+      title: "千问办公 · 智能招投标废标红线合规系统",
+      desc: "完整体验百页招标文件解析、核心评分与废标红线提取、六步逐项合规审查及报价偏离重跑校验。",
+      url: "demos/smart-bidding/index.html"
     }
   ];
 
-  $("hero-pipeline-nodes").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-node]");
-    if (!btn) return;
-    var idx = Number(btn.getAttribute("data-node"));
-    var info = PIPELINE_DATA[idx];
-    if (!info) return;
-    document.querySelectorAll("#hero-pipeline-nodes .p-node").forEach(function (n) {
-      n.classList.toggle("active", n === btn);
-    });
-    $("hs-title").textContent = info.title;
-    $("hs-tag").textContent = info.tag;
-    $("hs-desc").textContent = info.desc;
-    $("hs-gate").textContent = info.gate;
-  });
-
-  // 3. 页内沉浸式 Demo 试玩弹窗（兼容多文件模式与单文件 __EMBEDDED_DEMOS__ 模式）
-  function buildEmbeddedHtml(url) {
-    if (!window.__EMBEDDED_DEMOS__) return null;
-    var parts = url.split("?");
-    var basePath = parts[0];
-    var b64 = window.__EMBEDDED_DEMOS__[basePath];
-    if (!b64) return null;
-    var bin = atob(b64);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var html = new TextDecoder("utf-8").decode(bytes);
-    var paramsObj = {};
-    if (parts[1]) {
-      new URLSearchParams(parts[1]).forEach(function (v, k) { paramsObj[k] = v; });
-    }
-    if (basePath.indexOf("aitable-studio") !== -1) paramsObj.theme = state.theme;
-    var inject = "<script>window.__DEMO_PARAMS__ = " + JSON.stringify(paramsObj) + ";<" + "/script>";
-    return html.replace(/<head>/i, function () { return "<head>\n" + inject; });
-  }
-
-  function openDemoModal(url, title) {
-    var finalUrl = url;
-    if (url.indexOf("aitable-studio") !== -1) {
-      finalUrl += (url.indexOf("?") === -1 ? "?" : "&") + "theme=" + state.theme;
-    }
-    $("demo-modal-title").textContent = title || "在线交互样板";
-    $("demo-modal-ext").setAttribute("data-raw-url", finalUrl);
-    $("demo-modal-ext").href = finalUrl;
-
-    var iframe = $("demo-modal-iframe");
-    var embeddedHtml = buildEmbeddedHtml(finalUrl);
-    if (embeddedHtml) {
-      iframe.removeAttribute("src");
-      iframe.srcdoc = embeddedHtml;
-    } else {
-      iframe.removeAttribute("srcdoc");
-      iframe.src = finalUrl;
-    }
-    $("demo-modal").hidden = false;
+  var sm = $("sandbox-modal"), smFrame = $("sm-frame"), smTitle = $("sm-title"), smOpen = $("sm-open");
+  function openSandbox(box) {
+    smTitle.textContent = box.title;
+    smOpen.href = box.url;
+    sm.hidden = false;
     document.body.style.overflow = "hidden";
-  }
+    $("sm-close").focus();
 
-  function closeDemoModal() {
-    $("demo-modal").hidden = true;
-    var iframe = $("demo-modal-iframe");
-    iframe.removeAttribute("srcdoc");
-    iframe.src = "about:blank";
-    document.body.style.overflow = "";
-  }
-
-  document.addEventListener("click", function (e) {
-    var trigger = e.target.closest("[data-open-demo]");
-    if (trigger) {
-      openDemoModal(trigger.getAttribute("data-open-demo"), trigger.getAttribute("data-demo-title"));
-      return;
-    }
-    if (window.__EMBEDDED_DEMOS__) {
-      var extLink = e.target.closest('a[href*="demos/"]');
-      if (extLink) {
-        var rawUrl = extLink.getAttribute("data-raw-url") || extLink.getAttribute("href");
-        var html = buildEmbeddedHtml(rawUrl);
-        if (html) {
-          e.preventDefault();
-          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-          window.open(URL.createObjectURL(blob), "_blank", "noopener");
-        }
-      }
-    }
-  });
-  $("demo-modal-close").addEventListener("click", closeDemoModal);
-  $("demo-modal").addEventListener("click", function (e) {
-    if (e.target === $("demo-modal")) closeDemoModal();
-  });
-
-  // 4. 42 套 AI 表格系统选型库
-  var DOMAINS = ["全部", "支持在线交互", "销售与客户管理", "项目管理与研发协作", "供应链与采购", "生产与制造", "经营分析与决策", "人事与行政", "营销与电商运营"];
-
-  function renderCatalogTabs() {
-    var html = DOMAINS.map(function (d) {
-      var count = d === "全部" ? CATALOG.length :
-                  d === "支持在线交互" ? CATALOG.filter(function (c) { return !!c.liveSceneId; }).length :
-                  CATALOG.filter(function (c) { return c.domain === d; }).length;
-      var active = d === state.domain ? " active" : "";
-      return '<button type="button" class="cat-tab' + active + '" data-domain="' + esc(d) + '">' + esc(d) + ' (' + count + ')</button>';
-    }).join("");
-    $("catalog-domain-tabs").innerHTML = html;
-  }
-
-  function renderCatalogGrid() {
-    var q = state.query.toLowerCase();
-    var list = CATALOG.filter(function (item) {
-      if (state.domain === "支持在线交互" && !item.liveSceneId) return false;
-      if (state.domain !== "全部" && state.domain !== "支持在线交互" && item.domain !== state.domain) return false;
-      if (q) {
-        var text = (item.title + " " + item.domain + " " + item.industry + " " + item.roles + " " + item.painPoint).toLowerCase();
-        if (text.indexOf(q) === -1) return false;
-      }
-      return true;
-    }).sort(function (a, b) {
-      return (b.liveSceneId ? 1 : 0) - (a.liveSceneId ? 1 : 0);
-    });
-
-    if (!list.length) {
-      $("catalog-grid").innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">未找到匹配的业务系统，请尝试更换关键词或分类。</div>';
+    if (window.__EMBEDDED_DEMOS__ && window.__EMBEDDED_DEMOS__[box.id]) {
+      smFrame.removeAttribute("src");
+      smFrame.srcdoc = window.__EMBEDDED_DEMOS__[box.id];
       return;
     }
 
-    $("catalog-grid").innerHTML = list.map(function (item) {
-      var badge = item.liveSceneId
-        ? '<span class="badge badge-blue">在线交互沙盘</span>'
-        : '<span class="badge badge-muted">' + esc(item.domain) + '</span>';
-      var actionBtn = item.liveSceneId
-        ? '<button type="button" class="btn btn-sm btn-primary" data-open-demo="demos/aitable-studio/index.html?scene=' + esc(item.liveSceneId) + '" data-demo-title="' + esc(item.title) + ' · 在线沙盘">在线试玩</button>'
-        : '<button type="button" class="btn btn-sm btn-outline" data-open-bp="' + esc(item.id) + '">架构与定制蓝图</button>';
-
-      return (
-        '<article class="cat-card">' +
-          '<div class="cat-card-top">' +
-            '<span class="cat-code">' + esc(item.code) + ' · ' + esc(item.industry) + '</span>' +
-            badge +
-          '</div>' +
-          '<h3>' + esc(item.title) + '</h3>' +
-          '<div class="cat-specs">' + esc(item.specs) + '</div>' +
-          '<p class="cat-pain">' + esc(item.painPoint) + '</p>' +
-          '<div class="cat-foot">' +
-            '<span class="cat-time">' + esc(item.deliveryTime) + '</span>' +
-            actionBtn +
-          '</div>' +
-        '</article>'
-      );
-    }).join("");
+    var absUrl = new URL(box.url, window.location.href).href;
+    fetch(box.url)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        var inject = '<base href="' + absUrl + '"><script>window.__DEMO_PARAMS__=' +
+          JSON.stringify({ theme: currentTheme() }) + ';<' + '/script>';
+        var patched = /<head[^>]*>/i.test(html)
+          ? html.replace(/<head[^>]*>/i, function (m) { return m + inject; })
+          : inject + html;
+        smFrame.removeAttribute("src");
+        smFrame.srcdoc = patched;
+      })
+      .catch(function () {
+        smFrame.src = box.url;
+      });
   }
-
-  $("catalog-domain-tabs").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-domain]");
-    if (!btn) return;
-    state.domain = btn.getAttribute("data-domain");
-    renderCatalogTabs();
-    renderCatalogGrid();
-  });
-
-  $("catalog-search-input").addEventListener("input", function (e) {
-    state.query = e.target.value.trim();
-    renderCatalogGrid();
-  });
-
-  // 5. 34 套标准系统《架构蓝图与定制说明书》弹窗
-  function openBlueprint(itemId) {
-    var item = CATALOG.find(function (c) { return c.id === itemId; });
-    if (!item) return;
-    $("bp-title").textContent = item.title + " · 架构蓝图";
-    $("bp-code").textContent = item.code + " · " + item.domain;
-
-    var tablesHtml = (item.tablesPreview || []).map(function (t) {
-      return '<div class="bp-table-card"><strong>' + esc(t.name) + '</strong><span>核心字段：' + esc(t.fields.join(" / ")) + '</span></div>';
-    }).join("");
-
-    var stepsHtml = (item.demoScript || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
-    var customHtml = (item.customPoints || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
-
-    $("bp-body").innerHTML =
-      '<div class="bp-block"><h4>适用角色与规模</h4><p>' + esc(item.roles) + ' ｜ ' + esc(item.specs) + ' ｜ ' + esc(item.deliveryTime) + '</p></div>' +
-      '<div class="bp-block"><h4>业务痛点与钉钉方案</h4><p><strong>痛点：</strong>' + esc(item.painPoint) + '</p><p style="margin-top:6px;"><strong>方案：</strong>' + esc(item.solution) + '</p></div>' +
-      '<div class="bp-block"><h4>多表关联结构蓝图</h4><div class="bp-tables">' + tablesHtml + '</div></div>' +
-      '<div class="bp-block"><h4>3 分钟业务流转路径</h4><ol>' + stepsHtml + '</ol></div>' +
-      '<div class="bp-block"><h4>客户定制开发扩展点</h4><ul>' + customHtml + '</ul></div>';
-
-    $("blueprint-modal").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeBlueprint() {
-    $("blueprint-modal").hidden = true;
+  function closeSandbox() {
+    sm.hidden = true;
+    smFrame.removeAttribute("srcdoc");
+    smFrame.src = "about:blank";
     document.body.style.overflow = "";
   }
+  $("sm-close").addEventListener("click", closeSandbox);
+  sm.addEventListener("click", function (e) { if (e.target === sm) closeSandbox(); });
 
-  $("catalog-grid").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-open-bp]");
-    if (btn) openBlueprint(btn.getAttribute("data-open-bp"));
-  });
-  $("bp-close").addEventListener("click", closeBlueprint);
-  $("blueprint-modal").addEventListener("click", function (e) {
-    if (e.target === $("blueprint-modal")) closeBlueprint();
-  });
-  $("bp-goto-studio").addEventListener("click", function () {
-    closeBlueprint();
-    openDemoModal("demos/aitable-studio/index.html", "钉钉 AI 表格 · 8 合 1 实战交互沙盘");
-  });
-  $("bp-goto-sop").addEventListener("click", closeBlueprint);
-
-  // 6. 行业卡片快捷筛选联动至 42 套系统库
-  document.addEventListener("click", function (e) {
-    var filterBtn = e.target.closest("[data-filter-domain]");
-    if (!filterBtn) return;
-    state.domain = filterBtn.getAttribute("data-filter-domain");
-    state.query = "";
-    var searchInput = $("catalog-search-input");
-    if (searchInput) searchInput.value = "";
-    renderCatalogTabs();
-    renderCatalogGrid();
-    var catalogEl = $("catalog");
-    if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth" });
+  var sbList = $("sandbox-list");
+  SANDBOXES.forEach(function (box) {
+    var card = document.createElement("article");
+    card.className = "sb-card";
+    card.innerHTML =
+      '<span class="tag tag-emerald" style="align-self:flex-start;">' + box.tag + '</span>' +
+      '<h3>' + box.title + '</h3>' +
+      '<p>' + box.desc + '</p>' +
+      '<div class="sb-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm sb-open-btn">页内宽屏实机操作</button>' +
+        '<a class="btn btn-outline btn-sm" href="' + box.url + '" target="_blank" rel="noopener">独立窗口打开</a>' +
+      '</div>';
+    card.querySelector(".sb-open-btn").addEventListener("click", function () { openSandbox(box); });
+    sbList.appendChild(card);
   });
 
+  /* ---------- 7. 全局键盘 ---------- */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      if (!$("demo-modal").hidden) closeDemoModal();
-      if (!$("blueprint-modal").hidden) closeBlueprint();
+    if (!lb.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") lbStep(-1);
+      else if (e.key === "ArrowRight") lbStep(1);
+      return;
     }
+    if (!sm.hidden && e.key === "Escape") closeSandbox();
   });
-
-  renderCatalogTabs();
-  renderCatalogGrid();
 })();
