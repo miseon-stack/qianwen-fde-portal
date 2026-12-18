@@ -53,16 +53,15 @@
       <div>
         <div class="kicker">[ FORWARD-DEPLOYED AI ENGINEERING · QWENWORK NATIVE ]</div>
         <h1 class="hero-title">深入业务现场，把千问办公锻造成可验收的核心生产力</h1>
-        <p class="hero-desc">不做停留在聊天框里的概念演示。中企云软千问办公 FDE（前线部署工程师）直接驻场客户一线，基于千问办公原生工作台（.qwapp）、确定性规则引擎与行业专属 Skill，交付数据不出本机、结果零容错的企业级 AI 生产力系统。</p>
+        <p class="hero-desc">不做停留在聊天框里的概念演示。中企云软千问办公 FDE（前线部署工程师）直接驻场客户一线，基于千问办公原生工作台（.qwapp）、程序规则计算引擎与行业专属 Skill，交付贴合真实业务流、结果精准可靠的企业级 AI 生产力系统。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#flagship">查看德皓厦门驻场专案</a>
           <a class="btn btn-outline" href="#sandboxes">进入在线实机沙盘</a>
         </div>
         <div class="hero-metrics">
-          <div class="hm-cell"><span class="hm-val">100%</span><span class="hm-lbl">本机离线 / 沙箱不出域</span></div>
           <div class="hm-cell"><span class="hm-val">48h</span><span class="hm-lbl">高密度驻场实机闭环</span></div>
-          <div class="hm-cell"><span class="hm-val">.qwapp</span><span class="hm-lbl">原生桌面 SDK 深度封装</span></div>
-          <div class="hm-cell"><span class="hm-val">L1–L3</span><span class="hm-lbl">审计级人机协同定界</span></div>
+          <div class="hm-cell"><span class="hm-val">.qwapp</span><span class="hm-lbl">千问办公 SDK 原生封装</span></div>
+          <div class="hm-cell"><span class="hm-val">3 大场景</span><span class="hm-lbl">核心审计工作流实测落地</span></div>
         </div>
       </div>
 
@@ -72,13 +71,13 @@
         </div>
         <div class="kernel-box">
           <div class="kernel-tabs" role="tablist">
-            <button type="button" class="kernel-tab active" data-kernel="0">01 本地确定性引擎</button>
+            <button type="button" class="kernel-tab active" data-kernel="0">01 规则计算引擎</button>
             <button type="button" class="kernel-tab" data-kernel="1">02 千问内置模型</button>
-            <button type="button" class="kernel-tab" data-kernel="2">03 专家终判门禁</button>
+            <button type="button" class="kernel-tab" data-kernel="2">03 人工复核留痕</button>
           </div>
           <div class="kernel-body">
-            <strong id="k-title">确定性规则归本地引擎：100% 可复现、零算术幻觉</strong>
-            <p id="k-desc">所有财务基数换算、法定披露万元阈值、固定银行表头映射与 pdf/docx/xlsx 解析全部在本地确定性代码引擎执行，绝不交由大模型“猜测”。</p>
+            <strong id="k-title">确定性计算交给程序规则：结果精准、零算术误差</strong>
+            <p id="k-desc">所有财务基数换算、披露金额标准计算、固定银行表头映射与文档结构化解析均由程序规则引擎精准执行，杜绝大模型算错数字。</p>
           </div>
         </div>
       </div>
@@ -128,24 +127,24 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>01 / 涉密财务底稿零外传</strong></td>
-            <td>公网 SaaS 聊天框需上传未公开财务数据与内部章程，直接触犯事务所数据安全红线。</td>
-            <td>封装为千问办公本地 <code>.qwapp</code>，文档解析与 IndexedDB 按股票代码存于本机，直接调用千问内置模型，全程不接外部公网 API。</td>
+            <td><strong>01 / 项目资料隔离与企业级安全管控</strong></td>
+            <td>零散的外部聊天工具缺乏项目档案管理与企业级权限边界，难以满足事务所多项目并行与合规管理要求。</td>
+            <td>封装为千问办公 <code>.qwapp</code> 原生应用，支持按客户股票代码独立建档管理，依托千问办公企业级安全体系直接调用内置大模型，兼顾高效推理与合规管控。</td>
           </tr>
           <tr>
-            <td><strong>02 / 法规高频修订与阈值计算</strong></td>
-            <td>主板/创业板/科创板/北交所口径各异，大模型易混用旧规条号或在“净资产 10%”换算中出现算术幻觉。</td>
-            <td>本地固化 2026 修订五板块法规基准（含深证上〔2026〕550/548 号及双轨过渡提示），财务基数输入即由本地引擎精确换算万元红线。</td>
+            <td><strong>02 / 多板块法规核对与比例测算</strong></td>
+            <td>不同上市板块监管规则差异大，通用大模型容易引用过期条款，且直接让大模型做财务比例换算容易算错数字。</td>
+            <td>内置各上市板块现行法规库自动匹配适用条款；涉及资产、营收等触发标准的金额测算全部交给程序公式精准计算，确保数字零误差。</td>
           </tr>
           <tr>
             <td><strong>03 / 极端非标签字与异构流水</strong></td>
-            <td>高管手写联签潦草、印章压字，且不同银行与出纳自定义缺列导出的 Excel 表头千变万化。</td>
+            <td>手写连笔签名、印章盖章重叠，且不同银行与出纳自定义导出的 Excel 表头格式差异大。</td>
             <td>Skill 固化花名册三步交叉核验 + 置信度标红；银行流水采用“文件名+表头特征指纹双级识别”及 AI 缺列语义容错对齐。</td>
           </tr>
           <tr>
-            <td><strong>04 / 注册会计师签字担责红线</strong></td>
-            <td>AI 直接输出“合规/不合规”终判结论，缺乏证据溯源与人工改判留痕，无法作为审计底稿归档。</td>
-            <td>严格将 AI 置信度定性为“仅作审计线索”，绝不写入最终判定列；强制由 CPA 复核改判留痕并一键导出标准 A4 审计底稿。</td>
+            <td><strong>04 / 审计结论需人工把关与留痕</strong></td>
+            <td>通用 AI 直接给出“合规”或“违规”的武断结论，既缺少原文依据对照，也没有人工审核记录，无法直接作为正式底稿。</td>
+            <td>AI 仅负责标记风险疑点并附上法规原文依据作为参考线索；最终判定结论全部由审计人员人工审核确认，系统完整记录修改痕迹并一键导出标准 Word / Excel 底稿。</td>
           </tr>
         </tbody>
       </table>
@@ -164,7 +163,7 @@
           <button type="button" class="qw-nav-btn active" data-shot="0">
             <span class="mono">VIEW 01</span>
             <strong>五板块法规风险与动态阈值测算</strong>
-            <p>输入总资产、净资产、营收等基数，自动换算创业板/主板/科创板/北交所万元披露红线，提示双轨过渡与版本风险。</p>
+            <p>输入总资产、净资产、营收等基数，自动计算各板块重大事项披露与审议金额标准，并智能提示新旧法规修订差异。</p>
           </button>
           <button type="button" class="qw-nav-btn" data-shot="1">
             <span class="mono">VIEW 02</span>
@@ -197,11 +196,11 @@
       <article class="scene-box">
         <span class="tag tag-blue">SCENE 02 · 合同签字核验</span>
         <h4>合同签字与岗位权责智能核验</h4>
-        <p class="pain">解决高管手写潦草、印章压字及“单框多人联签”下人工目视比对耗时易漏检的痛点。</p>
+        <p class="pain">解决手写连笔与个性化签名识别难、印章重叠遮挡及“单框多人联签”场景下人工目视核对耗时易漏检的痛点。</p>
         <ul>
           <li>双轨批量接入待审合同文件夹与《岗位-人员花名册》Excel 台账</li>
           <li>Skill 固化“定位应签岗位 → 锁定责任人 → 全表笔迹交叉”三步核验法</li>
-          <li>高置信度自动放行抽检；极度潦草低分项输出候选人并标红强路由至专家</li>
+          <li>高置信度签名自动放行抽检；复杂个性化手写签名或低置信度项自动推荐候选人并标红转人工复核</li>
         </ul>
       </article>
       <article class="scene-box">
@@ -223,7 +222,7 @@
       </button>
       <div class="media-card">
         <img src="assets/visuals/visual-local-vault.jpg" alt="受控本地安全沙箱概念图" loading="lazy">
-        <span class="cap">本地受控封装架构 · 涉密参数与真实底稿不出客户边界</span>
+        <span class="cap">企业级受控工作台架构 · 业务规则与项目档案规范隔离管理</span>
       </div>
     </div>
 
@@ -303,9 +302,9 @@
           <div class="boundary-tiers">
             <span class="tag tag-emerald" style="align-self:flex-start;">METHODOLOGY · 审计级人机协同三层边界</span>
             <h3 style="margin-top:4px;">确定性归引擎，语义归千问，终判归专家</h3>
-            <div class="btier"><strong>L1 确定性规则层（本地引擎主导）</strong><span>财务阈值换算、法规条号索引、固定银行映射 100% 精确执行，零幻觉。</span></div>
-            <div class="btier"><strong>L2 语义泛化层（千问内置模型）</strong><span>适用范围判定、缺列语义对齐、疑难笔迹候选推理，仅输出高/中/低置信线索。</span></div>
-            <div class="btier"><strong>L3 责任终判层（业务专家签发）</strong><span>标红异常项强制人工复核、改判留痕并导出标准底稿，守住零容错底线。</span></div>
+            <div class="btier"><strong>第一层 · 规则计算层（程序引擎主导）</strong><span>财务阈值换算、法规条号索引、固定银行映射 100% 精确执行，零幻觉。</span></div>
+            <div class="btier"><strong>第二层 · 语义理解层（千问内置模型）</strong><span>适用范围判定、缺列语义对齐、复杂手写签名候选匹配，仅输出高/中/低置信线索。</span></div>
+            <div class="btier"><strong>第三层 · 人工把关层（专业人员确认）</strong><span>标红异常项人工复核、改判留痕并导出标准底稿，守住零容错底线。</span></div>
           </div>
           <button type="button" class="media-card" data-lightbox="arch" data-index="1" aria-label="放大查看三层边界模型图">
             <img src="assets/arch/arch-boundary.png" alt="审计级人机协同三层边界模型图" loading="lazy">
@@ -344,7 +343,7 @@
             </thead>
             <tbody>
               <tr><td><strong>交付形态</strong></td><td>通用对话框，靠员工写提示词试错</td><td>原生 <code>.qwapp</code> 工作台 + 行业 Skill 套件</td></tr>
-              <tr><td><strong>数据安全</strong></td><td>文件上传公网，合规部门难以放行</td><td>本机离线解析 / 沙箱隔离，数据不出域</td></tr>
+              <tr><td><strong>数据安全</strong></td><td>文件上传公网，合规部门难以放行</td><td>依托千问办公企业级安全体系，项目档案隔离与操作全程留痕</td></tr>
               <tr><td><strong>验收标准</strong></td><td>演示好看但上线报错、口径不准</td><td>现场真样本压测，守住零容错与留痕红线</td></tr>
             </tbody>
           </table>
